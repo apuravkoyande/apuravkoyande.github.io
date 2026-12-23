@@ -19,11 +19,11 @@ const SITE = {
     email: "apoorvkoyande@gmail.com",
     cv: "files/CV.pdf",              // upload your CV PDF to files/CV.pdf ("" to hide the button)
     links: {
-      "Google Scholar": "",          // paste your profile URL between the quotes
+      "Google Scholar": "https://scholar.google.com/citations?user=VfcZx9IAAAAJ&hl=en",
       "ORCID": "https://orcid.org/0000-0002-6129-6154",
       "Scopus": "",
-      "ResearchGate": "",
-      "LinkedIn": ""
+      "ResearchGate": "https://www.researchgate.net/profile/Apurav-Koyande-2",
+      "LinkedIn": "https://www.linkedin.com/in/apurav-koyande/"
     },
     bio: [
       "Dr Apurav Krishna Koyande is a Lecturer in the Department of Chemical Engineering at Universiti Teknologi PETRONAS (UTP), where he teaches Fluid Mechanics and Advanced Process Control and coordinates the CAPSTONE Plant Design Project. His research spans environment and energy: enhanced mineral weathering for carbon sequestration, microalgae biorefinery, passive radiative cooling materials, life cycle assessment, and engineering education.",
