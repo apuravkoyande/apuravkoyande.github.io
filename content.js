@@ -46,9 +46,10 @@ const SITE = {
   // ---------- PROJECTS & GRANTS ----------
   // status: "Ongoing" or "Completed"
   projects: [
-    { title: "International Collaborative Research Fund", status: "Ongoing", years: "", funding: "RM 60,000 — with University of Nottingham Malaysia & Institut Teknologi Sepuluh Nopember (ITS), Indonesia", role: "", summary: "Project title to be added.", image: "" },
+    { title: "Fundamental Research Grant (FRG)", status: "Ongoing", years: "", funding: "RM 199,100 — Yayasan UTP", role: "Principal Investigator", summary: "Project title to be added.", image: "" },
+    { title: "International Collaborative Research Fund", status: "Ongoing", years: "", funding: "RM 60,000 — with University of Nottingham Malaysia & Institut Teknologi Sepuluh Nopember (ITS), Indonesia", role: "Principal Investigator", summary: "Project title to be added.", image: "" },
     { title: "Short Term Internal Research Fund (STIRF)", status: "Ongoing", years: "", funding: "RM 20,000 — UTP", role: "Principal Investigator", summary: "Project title to be added.", image: "" },
-    { title: "Scholarship of Teaching & Learning (SoTL) Grant", status: "Ongoing", years: "", funding: "RM 15,000", role: "", summary: "Gamification and collaborative learning in chemical engineering fluid mechanics.", image: "" },
+    { title: "Scholarship of Teaching & Learning (SoTL) Grant", status: "Ongoing", years: "", funding: "RM 15,000", role: "Principal Investigator", summary: "Gamification and collaborative learning in chemical engineering fluid mechanics.", image: "" },
     { title: "Enhanced weathering of minerals for carbon sequestration", status: "Completed", years: "2022 – 2024", funding: "Cquestr8 Sdn Bhd (industry-funded)", role: "Postdoctoral Research Fellow, University of Nottingham Malaysia", summary: "Experimental hypothesis testing and modelling of the potential for gigatonne-scale carbon sequestration through accelerated mineral weathering.", image: "" },
     { title: "Passive radiative cooling coatings", status: "Completed", years: "2022 – 2024", funding: "", role: "Co-supervisor", summary: "Sub-ambient cooling paints using barium sulfate, calcium carbonate and acrylic-PVDF binders under Malaysia's tropical climate.", image: "" },
     { title: "Carbon-negative concrete", status: "Completed", years: "", funding: "", role: "Supervisor (MPhil)", summary: "Developing concrete formulations that store more CO2 than they emit.", image: "" },
@@ -67,7 +68,7 @@ const SITE = {
   ],
 
   // ---------- PUBLICATIONS ----------
-  // type: "Journal", "Book chapter", "Conference", "Article"
+  // type: "Journal", "Book chapter", "Conference"
   // Your name is bolded automatically. Corresponding authors marked with *.
   publications: [
     { year: 2026, type: "Journal", authors: "Samatra, M.Y., Hii, C.L.*, Lim, S.S., Azizan, N.A., Tan, C.H., Chuo, K.M.J., Koyande, A.K., Djaeni, M.", title: "Freeze drying of edible insects and derived protein products: A review", venue: "Drying Technology", volume: "Accepted", doi: "" },
@@ -114,9 +115,15 @@ const SITE = {
     { year: 2020, type: "Book chapter", authors: "Koyande, A.K., Mistry, B., Lee, S.Y., Show, P.L.*", title: "Flotation-assisted liquid biphasic system", venue: "Liquid Biphasic System: Fundamentals and Applications in Bioseparation Technology", volume: "p. 105", doi: "" },
 
     // Conference & other articles (add year if different)
-    { year: 2025, type: "Conference", authors: "Koyande, A.K.", title: "Fostering collaborative learning through gamification tools", venue: "NCENT Conference, KPTM Ipoh", volume: "", doi: "" },
-    { year: 2025, type: "Article", authors: "Koyande, A.K.", title: "Test students' understanding, not their memory", venue: "Times Higher Education Campus", volume: "", doi: "", url: "https://www.timeshighereducation.com/campus/test-students-understanding-not-their-memory" },
-    { year: 2026, type: "Talk", authors: "Koyande, A.K.", title: "Talk on an AI Socratic tutor", venue: "Talk to a global audience (YouTube)", volume: "", doi: "", url: "https://www.youtube.com/watch?v=Zxskyeri4fw" }
+    { year: 2025, type: "Conference", authors: "Koyande, A.K.", title: "Fostering collaborative learning through gamification tools", venue: "NCENT Conference, KPTM Ipoh", volume: "", doi: "" }
+  ],
+
+  // ---------- TALKS & OUTREACH ----------
+  // Online talks, webinars, sharing sessions and articles for a general audience. Newest first.
+  // type: "Webinar", "Talk", "Workshop", "Article"
+  talks: [
+    { date: "Nov 2026", type: "Webinar", title: "Ask, Don't Tell: A Socratic AI Tutor in Action", host: "Digitally Enhanced Education Webinars", url: "https://www.youtube.com/watch?v=Zxskyeri4fw" },
+    { date: "2025", type: "Article", title: "Test students' understanding, not their memory", host: "Times Higher Education Campus", url: "https://www.timeshighereducation.com/campus/test-students-understanding-not-their-memory" }
   ],
 
   // ---------- AWARDS & RECOGNITION ----------
@@ -178,8 +185,9 @@ const SITE = {
 
   // ---------- NEWS (newest first) ----------
   news: [
-    { date: "Dec 2026", text: "Listed among the World's Top 2% Scientists (Elsevier–Stanford) for the third year, and in the SciRank Global Top 5%." },
-    { date: "2026", text: "Delivered a talk on an AI Socratic tutor to a global audience (video under Publications → Talk)." },
+    { date: "Nov 2026", text: "Spoke at the Digitally Enhanced Education Webinars: Ask, Don't Tell — a Socratic AI tutor in action (see Talks)." },
+    { date: "2026", text: "Awarded a RM 199,100 Fundamental Research Grant (FRG) from Yayasan UTP as Principal Investigator." },
+    { date: "2026", text: "Listed among the World's Top 2% Scientists (Elsevier–Stanford) for the third year, and in the SciRank Global Top 5%." },
     { date: "Oct 2026", text: "Group website launched." },
     { date: "Aug 2026", text: "Paper on Kahoot!-supported collaborative learning accepted in Education for Chemical Engineers." },
     { date: "Aug 2026", text: "Review on freeze drying of edible insects accepted in Drying Technology." },

@@ -78,6 +78,12 @@
     <div id="publist"></div>
   </section>`;
 
+  const talks = (S.talks||[]).length ? `
+  <section id="talks">
+    <h2>Talks & Outreach</h2>
+    <ul class="timeline">${S.talks.map(t => `<li><span class="when">${esc(t.date)}</span><span><span class="tag">${esc(t.type)}</span><b>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>` : esc(t.title)}</b>${t.host ? `<br><span class="muted">${esc(t.host)}</span>` : ""}</span></li>`).join("")}</ul>
+  </section>` : "";
+
   const awardList = cat => S.awards.filter(a => a.category === cat).sort((a, b) => b.year - a.year)
     .map(a => `<li><span class="when">${a.year}</span><span><b>${esc(a.title)}</b>${a.by ? `<br><span class="muted">${esc(a.by)}</span>` : ""}</span></li>`).join("");
   const awards = `
@@ -112,7 +118,7 @@
     ${S.recruiting ? `<p class="muted">${esc(S.recruiting)}</p>` : ""}
   </section>`;
 
-  document.getElementById("app").innerHTML = home + research + people + pubs + awards + cv + contact;
+  document.getElementById("app").innerHTML = home + research + people + pubs + talks + awards + cv + contact;
   document.getElementById("footer").innerHTML = `© ${new Date().getFullYear()} ${esc(S.labName)} · ${esc(P.affiliation)}`;
 
   // People filter
