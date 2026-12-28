@@ -17,7 +17,7 @@ const SITE = {
     affiliation: "Universiti Teknologi PETRONAS (UTP), Seri Iskandar, Perak, Malaysia",
     credentials: "PhD (Chemical Engineering), AMIChemE, HRDC-Certified Trainer",
     photo: "images/pi.jpg",          // upload your photo to images/pi.jpg
-    email: "apoorvkoyande@gmail.com",
+    email: "apurav@utp.edu.my",
     cv: "files/CV.pdf",              // upload your CV PDF to files/CV.pdf ("" to hide the button)
     links: {
       "Google Scholar": "https://scholar.google.com/citations?user=VfcZx9IAAAAJ&hl=en",
