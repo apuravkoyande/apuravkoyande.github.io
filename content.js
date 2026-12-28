@@ -63,6 +63,7 @@ const SITE = {
   // status: "Current" or "Alumni"
   // Replace the examples below with real names.
   people: [
+    { name: "Nur Anis Natasha binti Mohd Azlan", type: "MSc", status: "Current", years: "Oct 2026 – ", topic: "Accelerated carbon mineralisation of basaltic feedstocks for permanent CO₂ sequestration", cosupervisor: "", from: "", now: "", photo: "images/nur-anis-natasha.jpg" },
     { name: "Siti Alya", type: "FYP", status: "Alumni", years: "Jan – Aug 2025", topic: "Subambient passive radiative cooling with barium sulfate reflective paint", cosupervisor: "", from: "UTP", now: "", photo: "" },
     { name: "Virrano Saputra", type: "FYP", status: "Alumni", years: "Jan – Aug 2025", topic: "Subambient passive radiative cooling with reflective paints (MgO-PMMA)", cosupervisor: "", from: "UTP", now: "", photo: "" }
   ],

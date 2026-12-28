@@ -120,3 +120,4 @@ nav a.active{color:#fff;border-bottom-color:var(--gold)}
 .act{font-size:.78rem;font-weight:600;text-decoration:none;padding:1px 8px;border-radius:4px;border:1px solid var(--accent);color:var(--accent)}
 .act:hover{background:var(--accent);color:#fff}
 .badge.b-q2{background:#fff;border-color:var(--accent);color:var(--accent)}
+.card.person img.avatar{width:72px;height:72px;margin:0;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
