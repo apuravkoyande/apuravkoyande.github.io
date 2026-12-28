@@ -6,7 +6,7 @@
   const boldMe = a => esc(a).replace(/(Koyande,?\s*A\.?\s*K\.?\*?|Apurav Krishna Koyande\*?)/g, "<b>$1</b>");
 
   document.title = `${S.labName} | ${P.name}`;
-  document.getElementById("brand").textContent = S.labName;
+  document.getElementById("brand").innerHTML = `<img src="images/logo/mark-white.svg" alt="" width="34" height="34"><span>${esc(S.labName).replace(/ Lab$/, ' <em>Lab</em>')}</span>`;
 
   const links = Object.entries(P.links).filter(([, u]) => u)
     .map(([k, u]) => `<a class="pill" href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("");
