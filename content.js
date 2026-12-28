@@ -175,7 +175,7 @@ const SITE = {
   collaborators: [
     "University of Nottingham Malaysia", "Institut Teknologi Sepuluh Nopember (Indonesia)", "BITS Pilani (India)",
     "Tatyasaheb Kore Institute of Engineering & Technology (India)", "MIT Academy of Engineering (India)",
-    "Southampton Solent University (UK)", "Universidad Carlos III de Madrid (Spain)"
+    "Southampton Solent University (UK)", "Universidad Carlos III de Madrid (Spain)", "Chulalongkorn University (Thailand)"
   ],
   teaching: [
     "Chemical Engineering Fluid Mechanics",
