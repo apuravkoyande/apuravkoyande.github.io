@@ -64,6 +64,7 @@ const SITE = {
   // Replace the examples below with real names.
   people: [
     { name: "Nur Anis Natasha binti Mohd Azlan", type: "MSc", status: "Current", years: "Oct 2026 – ", topic: "Accelerated carbon mineralisation of basaltic feedstocks for permanent CO₂ sequestration", cosupervisor: "", from: "", now: "", photo: "images/nur-anis-natasha.jpg" },
+    { name: "Yasmin Adriana binti Akhmar", type: "FYP", status: "Current", years: "May – Dec 2026", topic: "Development of hybrid TiO₂–BaSO₄ radiative cooling coatings for tropical climates", cosupervisor: "", from: "UTP", now: "", photo: "" },
     { name: "Ryan Buja anak Usik", type: "FYP", status: "Alumni", years: "Jan – Aug 2026", topic: "Subambient passive radiative cooling with PMMA and TiO₂", cosupervisor: "", from: "UTP", now: "", photo: "" },
     { name: "Liroshen Kumar a/l Kailasam", type: "FYP", status: "Alumni", years: "Jan – Aug 2026", topic: "Mineral carbonation-derived concrete binders for net zero concrete (ground granulated blast furnace slag and MgCO₃ & SiO₂)", cosupervisor: "", from: "UTP", now: "", photo: "" },
     { name: "Bunga Asih Putri Aprillia", type: "FYP", status: "Alumni", years: "Jan – Aug 2026", topic: "Machine learning driven prediction of CO₂ solubility in brine", cosupervisor: "", from: "UTP", now: "", photo: "" },
