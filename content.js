@@ -15,7 +15,7 @@ const SITE = {
     name: "Dr Apurav Krishna Koyande",
     title: "Lecturer, Department of Chemical Engineering",
     affiliation: "Universiti Teknologi PETRONAS (UTP), Seri Iskandar, Perak, Malaysia",
-    credentials: "PhD (Chemical Engineering), AMIChemE",
+    credentials: "PhD (Chemical Engineering), AMIChemE, HRDC-Certified Trainer",
     photo: "images/pi.jpg",          // upload your photo to images/pi.jpg
     email: "apoorvkoyande@gmail.com",
     cv: "files/CV.pdf",              // upload your CV PDF to files/CV.pdf ("" to hide the button)
