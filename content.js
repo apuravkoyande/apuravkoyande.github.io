@@ -8,7 +8,8 @@
    ===================================================================== */
 
 const SITE = {
-  labName: "Koyande Research Group",
+  labName: "SPARK Lab",
+  labFull: "Sustainable Processes, AI & Research for Knowledge",
   tagline: "Carbon sequestration, microalgae biorefinery & sustainable process engineering",
   pi: {
     name: "Dr Apurav Krishna Koyande",
@@ -32,7 +33,7 @@ const SITE = {
   },
 
   // Recruiting banner shown on the home page. Set to "" to hide.
-  recruiting: "We welcome motivated FYP, MSc, PhD and visiting students interested in carbon sequestration, microalgae and sustainable process engineering. Email Dr Koyande with your CV and a short note on your interests.",
+  recruiting: "SPARK Lab welcomes motivated FYP, MSc, PhD and visiting students interested in carbon sequestration, microalgae and sustainable process engineering. Email Dr Koyande with your CV and a short note on your interests.",
 
   // ---------- RESEARCH THEMES ----------
   themes: [
@@ -123,6 +124,7 @@ const SITE = {
   // type: "Webinar", "Talk", "Workshop", "Article"
   talks: [
     { date: "Nov 2026", type: "Webinar", title: "Ask, Don't Tell: A Socratic AI Tutor in Action", host: "Digitally Enhanced Education Webinars", url: "https://www.youtube.com/watch?v=Zxskyeri4fw" },
+    { date: "May 2026", type: "Article", title: "The key to reducing exam anxiety? Better communication", host: "Times Higher Education Campus (with Bhajan Lal Rahanu)", url: "https://www.timeshighereducation.com/campus/key-reducing-exam-anxiety-better-communication" },
     { date: "2025", type: "Article", title: "Test students' understanding, not their memory", host: "Times Higher Education Campus", url: "https://www.timeshighereducation.com/campus/test-students-understanding-not-their-memory" }
   ],
 

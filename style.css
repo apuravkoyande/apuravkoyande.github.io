@@ -87,3 +87,5 @@ h2{border-bottom:3px solid var(--gold);display:inline-block;padding-bottom:4px;m
 .card{border-top:3px solid var(--accent)}
 .pill.solid:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .foot{background:var(--accent);color:#c9d2e3}
+.labname{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:1.05rem;letter-spacing:.04em;margin-bottom:.3em}
+.labname span{font-family:var(--sans);font-weight:500;color:var(--muted);font-size:.9rem;letter-spacing:0}

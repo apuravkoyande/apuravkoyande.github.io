@@ -19,7 +19,7 @@
     <div class="hero">
       <img src="${esc(P.photo)}" alt="${esc(P.name)}" onerror="this.outerHTML='<div class=&quot;avatar&quot; style=&quot;width:clamp(120px,30vw,200px);height:clamp(120px,30vw,200px);font-size:3rem&quot;>${initials(P.name)}</div>'">
       <div>
-        <div class="tagline">${esc(S.tagline)}</div>
+        ${S.labFull ? `<div class="labname">${esc(S.labName)} · <span>${esc(S.labFull)}</span></div>` : ""}<div class="tagline">${esc(S.tagline)}</div>
         <h1>${esc(P.name)}</h1>
         <div>${esc(P.title)}<br><span class="muted">${esc(P.affiliation)}</span></div>
         <div class="muted" style="font-size:.9rem;margin-top:4px">${esc(P.credentials)}</div>
@@ -119,7 +119,7 @@
   </section>`;
 
   document.getElementById("app").innerHTML = home + research + people + pubs + talks + awards + cv + contact;
-  document.getElementById("footer").innerHTML = `© ${new Date().getFullYear()} ${esc(S.labName)} · ${esc(P.affiliation)}`;
+  document.getElementById("footer").innerHTML = `© ${new Date().getFullYear()} ${esc(S.labName)}${S.labFull ? ` (${esc(S.labFull)})` : ""} · ${esc(P.affiliation)}`;
 
   // People filter
   function renderPeople(t) {
