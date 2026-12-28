@@ -24,7 +24,7 @@ nav a:hover{color:var(--gold)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
-.hero img{width:200px;height:200px;object-fit:cover;border-radius:50%;background:var(--accent-soft)}
+.hero img{width:200px;height:200px;object-fit:cover;border-radius:50%;background:#fff;border:3px solid var(--gold);box-shadow:0 4px 14px rgba(22,35,58,.12)}
 .hero h1{font-size:2.3rem}
 .tagline{font-size:1.1rem;color:var(--accent);font-weight:500;margin-bottom:.4em}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
