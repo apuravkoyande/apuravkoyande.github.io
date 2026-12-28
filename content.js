@@ -71,6 +71,7 @@ const SITE = {
   // ---------- PUBLICATIONS ----------
   // type: "Journal", "Book chapter", "Conference"
   // Your name is bolded automatically. Corresponding authors marked with *.
+  // Optional: tags: ["Q1"] adds badges; pdf: "files/paper.pdf" adds a PDF button. "Review" and "Accepted" badges are added automatically.
   publications: [
     { year: 2026, type: "Journal", authors: "Samatra, M.Y., Hii, C.L.*, Lim, S.S., Azizan, N.A., Tan, C.H., Chuo, K.M.J., Koyande, A.K., Djaeni, M.", title: "Freeze drying of edible insects and derived protein products: A review", venue: "Drying Technology", volume: "Accepted", doi: "" },
     { year: 2026, type: "Journal", authors: "Koyande, A.K.*, Wong, X.Y.", title: "Kahoot! supported collaborative learning in first-year chemical engineering fluid mechanics: A multi-cohort pedagogical evaluation", venue: "Education for Chemical Engineers", volume: "Accepted", doi: "" },

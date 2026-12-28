@@ -62,6 +62,16 @@
   const people = `
   <section id="people">
     <h2>People</h2>
+    <div class="card pi-card">
+      <img src="${esc(P.photo)}" alt="${esc(P.name)}" onerror="this.style.display='none'">
+      <div>
+        <span class="tag">Principal Investigator</span>
+        <h3 style="margin:6px 0 2px">${esc(P.name)}</h3>
+        <div class="muted">${esc(P.title)}, ${esc(P.affiliation.split(",")[0])}</div>
+        <p style="margin:8px 0 10px">Leads ${esc(S.labName)}${S.labFull ? ` (${esc(S.labFull)})` : ""}. Research on carbon dioxide removal, microalgae biorefinery, sustainable process engineering and AI in engineering education.</p>
+        <a class="pill solid" href="mailto:${esc(P.email)}">Contact</a> <a class="pill" href="#cv">Full CV</a>
+      </div>
+    </div>
     <div class="tabs" id="ptabs">${types.map((t, i) => `<button class="${i ? "" : "on"}" data-t="${esc(t)}">${esc(t === "Visiting" ? "Visiting students" : t === "All" ? "All" : t + " students")}</button>`).join("")}</div>
     <div id="plist"></div>
   </section>`;
@@ -128,7 +138,7 @@
       const g = list.filter(p => p.status === st);
       if (!g.length) return "";
       return `<h3 style="margin-top:8px">${st === "Current" ? "Current members" : "Alumni"}</h3><div class="grid" style="margin-bottom:24px">${g.map(p => `
-        <div class="card person">
+        <div class="card person ${p.status === "Current" && p.type !== "Visiting" ? "is-current" : "is-alumni"}">
           ${p.photo ? `<img class="avatar" src="${esc(p.photo)}" alt="">` : `<div class="avatar">${esc(initials(p.name))}</div>`}
           <div><b>${esc(p.name)}</b><br><span class="tag">${esc(p.type)}</span><span class="meta">${esc(p.years)}</span>
           ${p.topic ? `<div style="margin-top:6px">${esc(p.topic)}</div>` : ""}
@@ -146,6 +156,16 @@
   });
   renderPeople("All");
 
+  // Badges: type, Review (from title), Accepted (from volume), plus any p.tags such as ["Q1"]
+  function pubTags(p) {
+    const t = [];
+    if (p.type !== "Journal") t.push(p.type);
+    (p.tags || []).forEach(x => t.push(x));
+    if (/\breview\b/i.test(p.title) && !t.includes("Review")) t.push("Review");
+    if (/accepted|in press/i.test(p.volume || "")) t.push("Accepted");
+    return t;
+  }
+
   // Publications search
   function renderPubs() {
     const q = document.getElementById("q").value.toLowerCase(), t = document.getElementById("pt").value;
@@ -153,9 +173,9 @@
       (!q || `${p.title} ${p.venue} ${p.authors}`.toLowerCase().includes(q))).sort((a, b) => b.year - a.year);
     const years = [...new Set(list.map(p => p.year))];
     document.getElementById("publist").innerHTML = list.length ? years.map(y => `<div class="year">${y}</div><ol class="pubs">${list.filter(p => p.year === y).map(p => `
-      <li>${boldMe(p.authors)} (${p.year}). <span class="pt">${esc(p.title)}</span>. <i>${esc(p.venue)}</i>${p.volume ? `, ${esc(p.volume)}` : ""}.
-      ${p.type !== "Journal" ? `<span class="tag done">${esc(p.type)}</span>` : ""}
-      ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">Link</a>` : ""}</li>`).join("")}</ol>`).join("")
+      <li>${boldMe(p.authors)} (${p.year}). <span class="pt">${esc(p.title)}</span>. <i>${esc(p.venue)}</i>${p.volume && !/^(accepted|in press)$/i.test(p.volume) ? `, ${esc(p.volume)}` : ""}.
+      <div class="badges">${pubTags(p).map(t => `<span class="badge b-${t.toLowerCase().replace(/[^a-z0-9]/g,"")}">${esc(t)}</span>`).join("")}
+      ${p.doi ? `<a class="act" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener" title="Open via DOI">&#8599; DOI</a>` : ""}${p.pdf ? `<a class="act" href="${esc(p.pdf)}" target="_blank" rel="noopener" title="Download PDF">&#8595; PDF</a>` : ""}${p.url ? `<a class="act" href="${esc(p.url)}" target="_blank" rel="noopener">&#8599; Link</a>` : ""}</div></li>`).join("")}</ol>`).join("")
       : `<p class="muted">No matches.</p>`;
   }
   document.getElementById("q").addEventListener("input", renderPubs);
@@ -163,4 +183,13 @@
   renderPubs();
 
   document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("open")));
+
+  // Highlight the menu item for the section on screen
+  const navLinks = [...document.querySelectorAll("nav a")];
+  const spy = () => {
+    let cur = "home";
+    document.querySelectorAll("main section[id]").forEach(s => { if (s.getBoundingClientRect().top <= 120) cur = s.id; });
+    navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + cur));
+  };
+  window.addEventListener("scroll", spy, { passive: true }); spy();
 })();
