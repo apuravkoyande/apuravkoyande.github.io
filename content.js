@@ -21,13 +21,13 @@ const SITE = {
     links: {
       "Google Scholar": "https://scholar.google.com/citations?user=VfcZx9IAAAAJ&hl=en",
       "ORCID": "https://orcid.org/0000-0002-6129-6154",
-      "Scopus": "",
+      "Scopus": "https://www.scopus.com/authid/detail.uri?authorId=57204392888",
       "ResearchGate": "https://www.researchgate.net/profile/Apurav-Koyande-2",
       "LinkedIn": "https://www.linkedin.com/in/apurav-koyande/"
     },
     bio: [
       "Dr Apurav Krishna Koyande is a Lecturer in the Department of Chemical Engineering at Universiti Teknologi PETRONAS (UTP), where he teaches Fluid Mechanics and Advanced Process Control and coordinates the CAPSTONE Plant Design Project. His research spans environment and energy: enhanced mineral weathering for carbon sequestration, microalgae biorefinery, passive radiative cooling materials, life cycle assessment, and engineering education.",
-      "He received his PhD in Chemical Engineering from the University of Nottingham Malaysia (2021) on the biorefinery of Chlorella sp. using integrated multiphasic systems, followed by a postdoctoral fellowship (2022–2024) on enhanced weathering of minerals for gigatonne-scale carbon sequestration, funded by Cquestr8 Sdn Bhd. He has been listed among the World's Top 2% Scientists (Elsevier–Stanford) in 2024 and 2025."
+      "He received his PhD in Chemical Engineering from the University of Nottingham Malaysia (2021) on the biorefinery of Chlorella sp. using integrated multiphasic systems, followed by a postdoctoral fellowship (2022–2024) on enhanced weathering of minerals for gigatonne-scale carbon sequestration, funded by Cquestr8 Sdn Bhd. He has secured RM 294k in research funding as Principal Investigator, with industry and international partners including PETRONAS, and has been listed among the World's Top 2% Scientists (Elsevier–Stanford) in 2024, 2025 and 2026."
     ]
   },
 
@@ -52,7 +52,7 @@ const SITE = {
     { title: "Enhanced weathering of minerals for carbon sequestration", status: "Completed", years: "2022 – 2024", funding: "Cquestr8 Sdn Bhd (industry-funded)", role: "Postdoctoral Research Fellow, University of Nottingham Malaysia", summary: "Experimental hypothesis testing and modelling of the potential for gigatonne-scale carbon sequestration through accelerated mineral weathering.", image: "" },
     { title: "Passive radiative cooling coatings", status: "Completed", years: "2022 – 2024", funding: "", role: "Co-supervisor", summary: "Sub-ambient cooling paints using barium sulfate, calcium carbonate and acrylic-PVDF binders under Malaysia's tropical climate.", image: "" },
     { title: "Carbon-negative concrete", status: "Completed", years: "", funding: "", role: "Supervisor (MPhil)", summary: "Developing concrete formulations that store more CO2 than they emit.", image: "" },
-    { title: "Life cycle assessment (LCA) tool", status: "Completed", years: "", funding: "Industry consultancy", role: "Consultant", summary: "Delivered a life cycle assessment tool for a consulting company.", image: "" },
+    { title: "Life cycle assessment (LCA) tool", status: "Completed", years: "", funding: "Industry consultancy", role: "Consultant", summary: "Developed and delivered a life cycle assessment tool, in accordance with ISO 14067, for a consulting company.", image: "" },
     { title: "Microalgae biorefinery using multiphasic systems", status: "Completed", years: "2018 – 2021", funding: "", role: "PhD research, University of Nottingham Malaysia", summary: "Biorefinery of Chlorella sp. using integrated multiphasic systems for biofuel, feed and wound-healing applications.", image: "" }
   ],
 
@@ -115,12 +115,15 @@ const SITE = {
 
     // Conference & other articles (add year if different)
     { year: 2025, type: "Conference", authors: "Koyande, A.K.", title: "Fostering collaborative learning through gamification tools", venue: "NCENT Conference, KPTM Ipoh", volume: "", doi: "" },
-    { year: 2025, type: "Article", authors: "Koyande, A.K.", title: "Test students' understanding, not their memory", venue: "Times Higher Education Campus", volume: "", doi: "" }
+    { year: 2025, type: "Article", authors: "Koyande, A.K.", title: "Test students' understanding, not their memory", venue: "Times Higher Education Campus", volume: "", doi: "", url: "https://www.timeshighereducation.com/campus/test-students-understanding-not-their-memory" },
+    { year: 2026, type: "Talk", authors: "Koyande, A.K.", title: "Talk on an AI Socratic tutor", venue: "Talk to a global audience (YouTube)", volume: "", doi: "", url: "https://www.youtube.com/watch?v=Zxskyeri4fw" }
   ],
 
   // ---------- AWARDS & RECOGNITION ----------
   // category: "Research" or "Service" (Service shows in a separate list)
   awards: [
+    { year: 2026, title: "World's Top 2% Scientists", by: "Elsevier & Stanford University", category: "Research" },
+    { year: 2026, title: "Top 5% Scientists in the world", by: "SciRank Global registry", category: "Research" },
     { year: 2025, title: "World's Top 2% Scientists", by: "Elsevier & Stanford University", category: "Research" },
     { year: 2024, title: "World's Top 2% Scientists", by: "Elsevier & Stanford University", category: "Research" },
     { year: 2021, title: "IKM Research Prize in Polymer and Materials Science", by: "Institut Kimia Malaysia", category: "Research" },
@@ -159,7 +162,8 @@ const SITE = {
     "Coordinator, CAPSTONE Plant Design Project II, UTP",
     "Advisor of international students; Project Advisor, ChemRookies, UTP",
     "Judge, Science and Engineering Design Exhibition & Engineering Team Project, UTP",
-    "Reviewer for Bioresource Technology, Bioengineered, Chemosphere and others"
+    "Reviewer for Bioresource Technology, Bioengineered, Chemosphere and others",
+    "Writer, Times Higher Education Campus (two articles)"
   ],
   collaborators: [
     "University of Nottingham Malaysia", "Institut Teknologi Sepuluh Nopember (Indonesia)", "BITS Pilani (India)",
@@ -174,6 +178,8 @@ const SITE = {
 
   // ---------- NEWS (newest first) ----------
   news: [
+    { date: "Dec 2026", text: "Listed among the World's Top 2% Scientists (Elsevier–Stanford) for the third year, and in the SciRank Global Top 5%." },
+    { date: "2026", text: "Delivered a talk on an AI Socratic tutor to a global audience (video under Publications → Talk)." },
     { date: "Oct 2026", text: "Group website launched." },
     { date: "Aug 2026", text: "Paper on Kahoot!-supported collaborative learning accepted in Education for Chemical Engineers." },
     { date: "Aug 2026", text: "Review on freeze drying of edible insects accepted in Drying Technology." },

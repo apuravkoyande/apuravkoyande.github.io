@@ -149,7 +149,7 @@
     document.getElementById("publist").innerHTML = list.length ? years.map(y => `<div class="year">${y}</div><ol class="pubs">${list.filter(p => p.year === y).map(p => `
       <li>${boldMe(p.authors)} (${p.year}). <span class="pt">${esc(p.title)}</span>. <i>${esc(p.venue)}</i>${p.volume ? `, ${esc(p.volume)}` : ""}.
       ${p.type !== "Journal" ? `<span class="tag done">${esc(p.type)}</span>` : ""}
-      ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}</li>`).join("")}</ol>`).join("")
+      ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">Link</a>` : ""}</li>`).join("")}</ol>`).join("")
       : `<p class="muted">No matches.</p>`;
   }
   document.getElementById("q").addEventListener("input", renderPubs);
