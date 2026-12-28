@@ -63,9 +63,8 @@ const SITE = {
   // status: "Current" or "Alumni"
   // Replace the examples below with real names.
   people: [
-    { name: "FYP Student Name", type: "FYP", status: "Current", years: "2026", topic: "FYP title", cosupervisor: "", from: "UTP", now: "", photo: "" },
-    { name: "MSc Student Name", type: "MSc", status: "Current", years: "2026 – ", topic: "Thesis topic", cosupervisor: "", from: "", now: "", photo: "" },
-    { name: "Visiting Student Name", type: "Visiting", status: "Alumni", years: "2025", topic: "Visit topic", cosupervisor: "", from: "Home university", now: "", photo: "" }
+    { name: "Siti Alya", type: "FYP", status: "Alumni", years: "Jan – Aug 2025", topic: "Subambient passive radiative cooling with barium sulfate reflective paint", cosupervisor: "", from: "UTP", now: "", photo: "" },
+    { name: "Virrano Saputra", type: "FYP", status: "Alumni", years: "Jan – Aug 2025", topic: "Subambient passive radiative cooling with reflective paints (MgO-PMMA)", cosupervisor: "", from: "UTP", now: "", photo: "" }
   ],
 
   // ---------- PUBLICATIONS ----------
