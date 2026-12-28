@@ -72,7 +72,7 @@
         <a class="pill solid" href="mailto:${esc(P.email)}">Contact</a> <a class="pill" href="#cv">Full CV</a>
       </div>
     </div>
-    <div class="tabs" id="ptabs">${types.map((t, i) => `<button class="${i ? "" : "on"}" data-t="${esc(t)}">${esc(t === "Visiting" ? "Visiting students" : t === "All" ? "All" : t + " students")}</button>`).join("")}</div>
+    <div class="tabs" id="ptabs">${types.map((t, i) => `<button class="${i ? "" : "on"}" data-t="${esc(t)}">${esc(t === "Visiting" ? "Visiting researchers" : t === "All" ? "All" : t + " students")}</button>`).join("")}</div>
     <div id="plist"></div>
   </section>`;
 
@@ -134,20 +134,27 @@
   // People filter
   function renderPeople(t) {
     const list = S.people.filter(p => t === "All" || p.type === t);
-    const block = st => {
-      const g = list.filter(p => p.status === st);
-      if (!g.length) return "";
-      return `<h3 style="margin-top:8px">${st === "Current" ? "Current members" : "Alumni"}</h3><div class="grid" style="margin-bottom:24px">${g.map(p => `
-        <div class="card person ${p.status === "Current" && p.type !== "Visiting" ? "is-current" : "is-alumni"}">
+    const card = p => {
+      const vis = p.type === "Visiting";
+      const cls = vis ? "is-visiting" : (p.status === "Current" ? "is-current" : "is-alumni");
+      return `
+        <div class="card person ${cls}">
           ${p.photo ? `<img class="avatar" src="${esc(p.photo)}" alt="">` : `<div class="avatar">${esc(initials(p.name))}</div>`}
-          <div><b>${esc(p.name)}</b><br><span class="tag">${esc(p.type)}</span><span class="meta">${esc(p.years)}</span>
+          <div><b>${esc(p.name)}</b><br><span class="tag">${vis ? "Visiting researcher" : esc(p.type)}</span><span class="meta">${esc(p.years)}</span>
+          ${vis && p.from ? `<div class="inst">${esc(p.from)}</div>` : ""}
           ${p.topic ? `<div style="margin-top:6px">${esc(p.topic)}</div>` : ""}
-          ${p.from ? `<div class="meta">From: ${esc(p.from)}</div>` : ""}
+          ${!vis && p.from ? `<div class="meta">From: ${esc(p.from)}</div>` : ""}
           ${p.cosupervisor ? `<div class="meta">Co-supervisor: ${esc(p.cosupervisor)}</div>` : ""}
           ${p.now ? `<div class="meta">Now: ${esc(p.now)}</div>` : ""}</div>
-        </div>`).join("")}</div>`;
+        </div>`;
     };
-    document.getElementById("plist").innerHTML = block("Current") + block("Alumni") || `<p class="muted">No members listed yet.</p>`;
+    const block = (title, g) => g.length ? `<h3 style="margin-top:8px">${title}</h3><div class="grid" style="margin-bottom:24px">${g.map(card).join("")}</div>` : "";
+    const local = list.filter(p => p.type !== "Visiting");
+    const visiting = list.filter(p => p.type === "Visiting").sort((x, y) => (x.status === "Current" ? 0 : 1) - (y.status === "Current" ? 0 : 1));
+    document.getElementById("plist").innerHTML =
+      block("Current members", local.filter(p => p.status === "Current")) +
+      block("Alumni", local.filter(p => p.status !== "Current")) +
+      block("International visiting researchers", visiting) || `<p class="muted">No members listed yet.</p>`;
   }
   document.getElementById("ptabs").addEventListener("click", e => {
     if (e.target.tagName !== "BUTTON") return;

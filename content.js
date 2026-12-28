@@ -59,7 +59,7 @@ const SITE = {
   ],
 
   // ---------- PEOPLE ----------
-  // type: "PhD", "MSc", "MPhil", "FYP", "Visiting", "Research Assistant"
+  // type: "PhD", "MSc", "MPhil", "FYP", "Visiting" (shown under International visiting researchers), "Research Assistant"
   // status: "Current" or "Alumni"
   // Replace the examples below with real names.
   people: [
