@@ -9,7 +9,7 @@ It is hosted free on GitHub Pages and will keep running with or without any Clau
 | `content.js` | **All text**: bio, projects, people, publications, awards, CV, news | **Yes — this is the only file you normally change** |
 | `index.html`, `app.js`, `style.css` | Layout and design | Rarely |
 | `images/` | Your photo (`pi.jpg`), student photos, project pictures | Upload pictures here |
-| `files/` | Your downloadable CV (`CV.pdf`) | Upload a public version of your CV here |
+| `files/` | Optional downloads (e.g. open-access PDFs) | Only upload files you are happy to make public |
 
 ## One-time setup (about 10 minutes, free)
 1. Create a free account at https://github.com (e.g. username `apuravkoyande`).

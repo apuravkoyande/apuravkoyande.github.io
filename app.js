@@ -5,9 +5,11 @@
   const initials = n => n.split(/\s+/).filter(w => /^[A-Z]/.test(w) && !/^(Dr|Prof|Mr|Ms|Mrs)\.?$/.test(w)).slice(0, 2).map(w => w[0]).join("");
   const boldMe = a => esc(a).replace(/(Koyande,?\s*A\.?\s*K\.?\*?|Apurav Krishna Koyande\*?)/g, "<b>$1</b>");
 
-  document.title = `${S.labName} | ${P.name}`;
+  document.title = `${P.name} | ${S.labName}, Universiti Teknologi PETRONAS`;
   document.getElementById("brand").innerHTML = `<img src="images/logo/mark-white.svg" alt="" width="34" height="34"><span>${esc(S.labName).replace(/ Lab$/, ' <em>Lab</em>')}</span>`;
 
+  const cvMail = P.cvRequest ? `mailto:${P.email}?subject=${encodeURIComponent(P.cvRequest.subject)}&body=${encodeURIComponent(P.cvRequest.body)}` : "";
+  const cvBtn = (label) => P.cv ? `<a class="pill solid" href="${esc(P.cv)}" target="_blank">${label}</a>` : (cvMail ? `<a class="pill solid" href="${esc(cvMail)}">Request CV by email</a>` : "");
   const links = Object.entries(P.links).filter(([, u]) => u)
     .map(([k, u]) => `<a class="pill" href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("");
   const journals = S.publications.filter(p => p.type === "Journal").length;
@@ -24,7 +26,7 @@
         <div>${esc(P.title)}<br><span class="muted">${esc(P.affiliation)}</span></div>
         <div class="muted" style="font-size:.9rem;margin-top:4px">${esc(P.credentials)}</div>
         <div class="links">
-          ${P.cv ? `<a class="pill solid" href="${esc(P.cv)}" target="_blank">Download CV</a>` : ""}
+          ${cvBtn("Download CV")}
           <a class="pill" href="mailto:${esc(P.email)}">Email</a>${links}
         </div>
       </div>
@@ -69,7 +71,7 @@
         <h3 style="margin:6px 0 2px">${esc(P.name)}</h3>
         <div class="muted">${esc(P.title)}, ${esc(P.affiliation.split(",")[0])}</div>
         <p style="margin:8px 0 10px">Leads ${esc(S.labName)}${S.labFull ? ` (${esc(S.labFull)})` : ""}. Research on carbon dioxide removal, microalgae biorefinery, sustainable process engineering and AI in engineering education.</p>
-        <a class="pill solid" href="mailto:${esc(P.email)}">Contact</a> <a class="pill" href="#cv">Full CV</a>
+        <a class="pill solid" href="mailto:${esc(P.email)}">Contact</a> ${cvMail ? `<a class="pill" href="${esc(cvMail)}">Request CV</a>` : `<a class="pill" href="#cv">CV</a>`}
       </div>
     </div>
     <div class="tabs" id="ptabs">${types.map((t, i) => `<button class="${i ? "" : "on"}" data-t="${esc(t)}">${esc(t === "Visiting" ? "Visiting researchers" : t === "All" ? "All" : t + " students")}</button>`).join("")}</div>
@@ -109,7 +111,7 @@
   const cv = `
   <section id="cv">
     <h2>Curriculum Vitae</h2>
-    ${P.cv ? `<p><a class="pill solid" href="${esc(P.cv)}" target="_blank">Download full CV (PDF)</a></p>` : ""}
+    ${cvBtn("Download full CV (PDF)") ? `<p>${cvBtn("Download full CV (PDF)")} <span class="meta">A full CV is available on request.</span></p>` : ""}
     <h3>Experience</h3>${tl(S.experience)}
     <h3 style="margin-top:28px">Education</h3>${tl(S.education)}
     <div class="grid" style="margin-top:28px">

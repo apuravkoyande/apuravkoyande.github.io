@@ -18,7 +18,11 @@ const SITE = {
     credentials: "PhD (Chemical Engineering), AMIChemE, HRDC-Certified Trainer",
     photo: "images/pi.jpg",          // upload your photo to images/pi.jpg
     email: "apurav@utp.edu.my",
-    cv: "files/CV.pdf",              // upload your CV PDF to files/CV.pdf ("" to hide the button)
+    cv: "",                          // CV is shared on request by email (see cvRequest below)
+    cvRequest: {
+      subject: "CV request via SPARK Lab website",
+      body: "Dear Dr Apurav,\n\nI came across your SPARK Lab website and am interested to know more about you and your research. I would be grateful if you could share a copy of your CV.\n\nKind regards,\n[Your name]\n[Your institution / organisation]"
+    },
     links: {
       "Google Scholar": "https://scholar.google.com/citations?user=VfcZx9IAAAAJ&hl=en",
       "ORCID": "https://orcid.org/0000-0002-6129-6154",
