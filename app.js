@@ -23,7 +23,7 @@
       <div>
         ${S.labFull ? `<div class="labname">${esc(S.labName)} · <span>${esc(S.labFull)}</span></div>` : ""}<div class="tagline">${esc(S.tagline)}</div>
         <h1>${esc(P.name)}</h1>
-        <div>${esc(P.title)}<br><span class="muted">${esc(P.affiliation)}</span>${(P.centres||[]).map(c => `<br><span class="muted">${esc(c)}</span>`).join("")}</div>
+        <div>${esc(P.title)}${(P.centres||[]).map(c => `<br>${esc(c)}`).join("")}<br><span class="muted">${esc(P.affiliation)}</span></div>
         <div class="muted" style="font-size:.9rem;margin-top:4px">${esc(P.credentials)}</div>
         <div class="links">
           ${cvBtn("Download CV")}
@@ -69,7 +69,7 @@
       <div>
         <span class="tag">Principal Investigator</span>
         <h3 style="margin:6px 0 2px">${esc(P.name)}</h3>
-        <div class="muted">${esc(P.title)}, ${esc(P.affiliation.split(",")[0])}</div>${(P.centres||[]).map(c => `<div class="muted">${esc(c)}</div>`).join("")}
+        <div class="muted">${esc(P.title)}</div>${(P.centres||[]).map(c => `<div class="muted">${esc(c)}</div>`).join("")}<div class="muted">${esc(P.affiliation.split(",")[0])}</div>
         <p style="margin:8px 0 10px">Leads ${esc(S.labName)}${S.labFull ? ` (${esc(S.labFull)})` : ""}. Research on carbon dioxide removal, microalgae biorefinery, sustainable process engineering and AI in engineering education.</p>
         <a class="pill solid" href="mailto:${esc(P.email)}">Contact</a> ${cvMail ? `<a class="pill" href="${esc(cvMail)}">Request CV</a>` : `<a class="pill" href="#cv">CV</a>`}
       </div>
@@ -125,7 +125,7 @@
   const contact = `
   <section id="contact" style="border:0">
     <h2>Contact</h2>
-    <p><b>${esc(P.name)}</b><br>${esc(P.title)}<br>${esc(P.affiliation)}<br>${(P.centres||[]).map(c => `${esc(c)}<br>`).join("")}
+    <p><b>${esc(P.name)}</b><br>${esc(P.title)}<br>${(P.centres||[]).map(c => `${esc(c)}<br>`).join("")}${esc(P.affiliation)}<br>
     <a href="mailto:${esc(P.email)}">${esc(P.email)}</a></p>
     ${S.recruiting ? `<p class="muted">${esc(S.recruiting)}</p>` : ""}
   </section>`;
