@@ -78,6 +78,13 @@
     <div id="plist"></div>
   </section>`;
 
+  const gallery = (S.gallery||[]).length ? `
+  <section id="lablife">
+    <h2>Lab Life</h2>
+    <div class="gallery">${S.gallery.map((g, i) => `<button class="gitem" data-i="${i}" aria-label="Open photo"><img src="${esc(g.thumb || g.src)}" alt="${esc(g.caption || (S.labName + " photo, " + g.date))}" loading="lazy">${g.caption ? `<span>${esc(g.caption)}</span>` : ""}</button>`).join("")}</div>
+  </section>
+  <div id="lightbox" class="lb" hidden><button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous">‹</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="lb-n" aria-label="Next">›</button></div>` : "";
+
   const pubTypes = [...new Set(S.publications.map(p => p.type))];
   const pubs = `
   <section id="publications">
@@ -130,7 +137,7 @@
     ${S.recruiting ? `<p class="muted">${esc(S.recruiting)}</p>` : ""}
   </section>`;
 
-  document.getElementById("app").innerHTML = home + research + people + pubs + talks + awards + cv + contact;
+  document.getElementById("app").innerHTML = home + research + people + gallery + pubs + talks + awards + cv + contact;
   document.getElementById("footer").innerHTML = `© ${new Date().getFullYear()} ${esc(S.labName)}${S.labFull ? ` (${esc(S.labFull)})` : ""} · ${esc(P.affiliation)}`;
 
   // People filter
@@ -192,6 +199,20 @@
   renderPubs();
 
   document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("open")));
+
+  // Lightbox
+  const lb = document.getElementById("lightbox");
+  if (lb) {
+    let cur = 0;
+    const show = i => { cur = (i + S.gallery.length) % S.gallery.length; const g = S.gallery[cur];
+      document.getElementById("lbimg").src = g.src; document.getElementById("lbcap").textContent = [g.caption, g.date].filter(Boolean).join(" · "); lb.hidden = false; };
+    document.querySelectorAll(".gitem").forEach(b => b.addEventListener("click", () => show(+b.dataset.i)));
+    lb.querySelector(".lb-x").onclick = () => lb.hidden = true;
+    lb.querySelector(".lb-p").onclick = e => { e.stopPropagation(); show(cur - 1); };
+    lb.querySelector(".lb-n").onclick = e => { e.stopPropagation(); show(cur + 1); };
+    lb.addEventListener("click", e => { if (e.target === lb) lb.hidden = true; });
+    document.addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") lb.hidden = true; if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+  }
 
   // Highlight the menu item for the section on screen
   const navLinks = [...document.querySelectorAll("nav a")];

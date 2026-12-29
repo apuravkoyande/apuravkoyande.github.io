@@ -80,6 +80,28 @@ const SITE = {
     { name: "Virrano Saputra", type: "FYP", status: "Alumni", years: "Jan – Aug 2025", topic: "Subambient passive radiative cooling with reflective paints (MgO-PMMA)", cosupervisor: "", from: "UTP", now: "", photo: "" }
   ],
 
+  // ---------- LAB LIFE (photo gallery, newest first) ----------
+  // caption is optional. Put full-size photos in images/gallery/ (thumb = smaller copy, or the same file).
+  gallery: [
+    { src: "images/gallery/20260722-111344.jpg", thumb: "images/gallery/20260722-111344-t.jpg", date: "Jul 2026", caption: "" },
+    { src: "images/gallery/20260722-111340.jpg", thumb: "images/gallery/20260722-111340-t.jpg", date: "Jul 2026", caption: "" },
+    { src: "images/gallery/20260716-124334.jpg", thumb: "images/gallery/20260716-124334-t.jpg", date: "Jul 2026", caption: "" },
+    { src: "images/gallery/20260707-142431.jpg", thumb: "images/gallery/20260707-142431-t.jpg", date: "Jul 2026", caption: "" },
+    { src: "images/gallery/20260703-121722.jpg", thumb: "images/gallery/20260703-121722-t.jpg", date: "Jul 2026", caption: "" },
+    { src: "images/gallery/20260703-115702.jpg", thumb: "images/gallery/20260703-115702-t.jpg", date: "Jul 2026", caption: "" },
+    { src: "images/gallery/20260703-113051.jpg", thumb: "images/gallery/20260703-113051-t.jpg", date: "Jul 2026", caption: "" },
+    { src: "images/gallery/20260703-112909.jpg", thumb: "images/gallery/20260703-112909-t.jpg", date: "Jul 2026", caption: "" },
+    { src: "images/gallery/20260629-144425.jpg", thumb: "images/gallery/20260629-144425-t.jpg", date: "Jun 2026", caption: "" },
+    { src: "images/gallery/20260622-160532.jpg", thumb: "images/gallery/20260622-160532-t.jpg", date: "Jun 2026", caption: "" },
+    { src: "images/gallery/20260206-152153.jpg", thumb: "images/gallery/20260206-152153-t.jpg", date: "Feb 2026", caption: "" },
+    { src: "images/gallery/20260105-141517.jpg", thumb: "images/gallery/20260105-141517-t.jpg", date: "Jan 2026", caption: "" },
+    { src: "images/gallery/20260105-121840.jpg", thumb: "images/gallery/20260105-121840-t.jpg", date: "Jan 2026", caption: "" },
+    { src: "images/gallery/20250930-180240.jpg", thumb: "images/gallery/20250930-180240-t.jpg", date: "Sep 2025", caption: "" },
+    { src: "images/gallery/20250930-180227.jpg", thumb: "images/gallery/20250930-180227-t.jpg", date: "Sep 2025", caption: "" },
+    { src: "images/gallery/20250624-134317.jpg", thumb: "images/gallery/20250624-134317-t.jpg", date: "Jun 2025", caption: "" },
+    { src: "images/gallery/20250624-120303.jpg", thumb: "images/gallery/20250624-120303-t.jpg", date: "Jun 2025", caption: "" }
+  ],
+
   // ---------- PUBLICATIONS ----------
   // type: "Journal", "Book chapter", "Conference"
   // Your name is bolded automatically. Corresponding authors marked with *.
