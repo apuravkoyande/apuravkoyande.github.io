@@ -15,6 +15,7 @@ const SITE = {
     name: "Dr Apurav Krishna Koyande",
     title: "Lecturer, Department of Chemical Engineering",
     affiliation: "Universiti Teknologi PETRONAS (UTP), Seri Iskandar, Perak, Malaysia",
+    centres: ["Center for Sustainable Energy, Environment and Social Innovation (SEnSI), UTP"],   // research centre affiliations
     credentials: "PhD (Chemical Engineering), AMIChemE, HRDC-Certified Trainer",
     photo: "images/pi.jpg",          // upload your photo to images/pi.jpg
     email: "apurav@utp.edu.my",
